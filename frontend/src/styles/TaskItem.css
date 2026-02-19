@@ -1,0 +1,95 @@
+/* TASK ITEM STYLES */
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 16px;
+  background: #f8f9fa;
+  border-radius: 6px;
+  transition: all 0.3s;
+  border-left: 4px solid transparent;
+}
+
+.task-item:hover {
+  background: #e8eaf6;
+  border-left-color: #667eea;
+}
+
+.task-item.completed {
+  opacity: 0.6;
+}
+
+.task-item.completed .task-name {
+  text-decoration: line-through;
+  color: #999;
+}
+
+/* Checkbox */
+.task-checkbox {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  min-height: 20px;
+  cursor: pointer;
+  accent-color: #667eea;
+}
+
+/* Task Name */
+.task-name {
+  flex: 1;
+  font-size: 1rem;
+  color: #333;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Delete Button */
+.delete-button {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.3s, transform 0.2s;
+  padding: 6px;
+}
+
+.task-item:hover .delete-button {
+  opacity: 1;
+}
+
+.delete-button:hover {
+  transform: scale(1.2);
+}
+
+.delete-button:active {
+  transform: scale(0.95);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .task-item {
+    gap: 10px;
+    padding: 12px 14px;
+  }
+
+  .task-checkbox {
+    width: 18px;
+    height: 18px;
+  }
+
+  .task-name {
+    font-size: 0.95rem;
+  }
+
+  .delete-button {
+    opacity: 0.5; /* Always visible on mobile */
+    font-size: 1rem;
+  }
+
+  .delete-button:hover {
+    transform: none;
+    opacity: 1;
+  }
+}
